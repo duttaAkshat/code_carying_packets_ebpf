@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: executor-svc
+spec:
+  selector:
+    app: executor
+  ports:
+  - port: 9999
+    protocol: UDP
+    targetPort: 9999

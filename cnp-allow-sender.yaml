@@ -1,0 +1,16 @@
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: allow-sender-to-executor
+spec:
+  endpointSelector:
+    matchLabels:
+      app: executor
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        app: sender
+    toPorts:
+    - ports:
+      - port: "9999"
+        protocol: UDP

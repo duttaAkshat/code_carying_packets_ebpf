@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: executor
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: executor
+  template:
+    metadata:
+      labels:
+        app: executor
+    spec:
+      containers:
+      - name: executor
+        image: python:3.11-alpine
+        command: ["sh", "-c"]
+        args:
+          - python3 /opt/server.py
+        volumeMounts:
+        - name: code
+          mountPath: /opt
+      volumes:
+      - name: code
+        hostPath:
+          path: /home/user/Desktop/ebpf/cilium_cxl
+          type: DirectoryOrCreate
